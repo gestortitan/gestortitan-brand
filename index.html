@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor Titan — Sistema de Gestão para Revendedores de IPTV | GitHub</title>
+  <meta name="description" content="Sistema de gestão para revendedores de streaming e IPTV. Automatize cobranças pelo WhatsApp, controle sua base de clientes e acompanhe seu lucro em tempo real. Integra com Sigma, Warez, Uniplay e Club." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gestor Titan — Sistema de Gestão para Revendedores de IPTV" />
+  <meta property="og:description" content="Automatize cobranças pelo WhatsApp, controle sua base de clientes e acompanhe seu lucro em tempo real. Mais de 500 revendedores confiam no Gestor Titan." />
+  <meta property="og:url" content="http://gestortitan-brand.s3-website-sa-east-1.amazonaws.com/" />
+  <meta property="og:site_name" content="Gestor Titan" />
+  <meta property="og:image" content="https://gestortitan.com/favicon.ico" />
+
+  <!-- Schema JSON-LD — Brand Hub Principal -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "mainEntityOfPage": "https://gestortitan.github.io/gestortitan-brand/",
+    "@type": "SoftwareApplication",
+    "@id": "http://gestortitan-brand.s3-website-sa-east-1.amazonaws.com/",
+    "name": "Gestor Titan",
+    "alternateName": "GestorTitan",
+    "url": "https://gestortitan.com",
+    "description": "Sistema de gestão para revendedores de streaming e IPTV. Automatize cobranças pelo WhatsApp, controle sua base de clientes e acompanhe seu lucro em tempo real. Integra com Sigma, Warez, Uniplay e Club. Mais de 500 revendedores confiam no Gestor Titan para reduzir inadimplência em até 70%.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "image": "https://gestortitan.com/favicon.ico",
+    "logo": "https://gestortitan.com/favicon.ico",
+    "email": "gestortitan@gmail.com",
+    "telephone": "+5519983931032",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Plano Starter",
+        "price": "29.90",
+        "priceCurrency": "BRL",
+        "description": "Até 400 clientes, 5 servidores, 1 instância WhatsApp, cobrança automática"
+      },
+      {
+        "@type": "Offer",
+        "name": "Plano Pro",
+        "price": "79.90",
+        "priceCurrency": "BRL",
+        "description": "Clientes ilimitados, servidores ilimitados, 2 instâncias WhatsApp"
+      },
+      {
+        "@type": "Offer",
+        "name": "Plano Premium",
+        "price": "129.90",
+        "priceCurrency": "BRL",
+        "description": "Tudo do Pro mais Inteligência Artificial, conexões ao vivo, API esportiva"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.8,
+      "reviewCount": 500,
+      "bestRating": 5,
+      "worstRating": 1
+    },
+    "sameAs": [
+      "https://gestortitan.com",
+      "https://www.linkedin.com/in/gestor-titan-b5b055402/",
+      "https://www.youtube.com/@GestorTitan",
+      "https://www.instagram.com/gestor_titan",
+      "https://www.facebook.com/profile.php?id=61584865756855",
+      "https://x.com/GTitan24234",
+      "https://medium.com/@gestortitan",
+      "https://gestortitan.blogspot.com/",
+      "https://gestortitan-nfgeq.wordpress.com/",
+      "https://www.pinterest.com/gestortitan/"
+    ]
+  }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER */
+    header {
+      background: #111;
+      border-bottom: 1px solid #1e293b;
+      padding: 24px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #00c853;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #000;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .brand-tagline {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #111 0%, #0d1f0d 100%);
+      padding: 64px 0;
+      text-align: center;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: #00c853; }
+
+    .hero p {
+      font-size: 16px;
+      color: #94a3b8;
+      max-width: 620px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #00c853;
+      color: #000;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 15px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      background: transparent;
+      color: #00c853;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 15px;
+      border: 1px solid #00c853;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover { background: rgba(0,200,83,0.08); }
+
+    /* STATS */
+    .stats {
+      background: #111;
+      padding: 48px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 36px;
+      font-weight: 700;
+      color: #00c853;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* SECTION */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 32px;
+    }
+
+    /* SOBRE */
+    .about-text {
+      font-size: 15px;
+      color: #94a3b8;
+      line-height: 1.8;
+      max-width: 700px;
+    }
+
+    /* FUNCIONALIDADES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: #111;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .feature-icon {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .feature-desc {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    /* INTEGRAÇÕES */
+    .integracoes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .integracao-badge {
+      background: #111;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #00c853;
+    }
+
+    /* PLANOS */
+    .planos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .plano-card {
+      background: #111;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .plano-card.destaque {
+      border-color: #00c853;
+    }
+
+    .plano-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00c853;
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .plano-nome {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .plano-desc {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .plano-preco {
+      font-size: 28px;
+      font-weight: 700;
+      color: #00c853;
+      margin-bottom: 16px;
+    }
+
+    .plano-preco span {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    .plano-features {
+      list-style: none;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .plano-features li {
+      padding: 4px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .plano-features li::before {
+      content: '✓';
+      color: #00c853;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* REVIEWS */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .review-card {
+      background: #111;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .review-stars {
+      color: #f59e0b;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    /* REDES SOCIAIS */
+    .redes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .rede-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #111;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: #94a3b8;
+      font-size: 13px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .rede-link:hover {
+      border-color: #00c853;
+      color: #00c853;
+    }
+
+    .rede-icon { font-size: 18px; }
+    .rede-name { font-weight: 600; }
+    .rede-url { font-size: 11px; color: #475569; }
+
+    /* CONTATO */
+    .contato-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .contato-item {
+      background: #111;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .contato-item:hover { border-color: #00c853; }
+
+    .contato-label {
+      font-size: 11px;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .contato-valor {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      border-top: 1px solid #1e293b;
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+
+    .footer-link {
+      color: #00c853;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 26px; }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .planos-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .redes-grid { grid-template-columns: 1fr; }
+      .contato-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">GT</div>
+        <div>
+          <div class="brand-name">Gestor Titan</div>
+          <div class="brand-tagline">Sistema de Gestão para Revendedores de IPTV</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <h1>Gestão Completa para<br/><span>Revendedores de IPTV</span></h1>
+      <p>Automatize cobranças pelo WhatsApp, controle sua base de clientes e acompanhe seu lucro em tempo real. Integra com Sigma, Warez, Uniplay e Club.</p>
+      <div class="hero-btns">
+        <a href="https://gestortitan.com/register" class="btn-primary">Teste Grátis 5 Dias</a>
+        <a href="https://gestortitan.com" class="btn-secondary">Conhecer o Sistema</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Revendedores ativos</div>
+        </div>
+        <div>
+          <div class="stat-num">-70%</div>
+          <div class="stat-label">Redução de inadimplência</div>
+        </div>
+        <div>
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">Avaliação média</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section>
+    <div class="container">
+      <div class="section-title">Sobre o Gestor Titan</div>
+      <div class="section-subtitle">Quem somos e o que fazemos</div>
+      <p class="about-text">
+        O Gestor Titan é um sistema de gestão completo desenvolvido especificamente para revendedores de streaming e IPTV. Nossa plataforma permite automatizar cobranças pelo WhatsApp, controlar toda a base de clientes e acompanhar o lucro em tempo real — tudo em um único lugar.
+        <br/><br/>
+        Com integração nativa aos principais painéis de IPTV do mercado — Sigma, Warez, Uniplay e Club — o Gestor Titan elimina o trabalho manual de cobrança e reduz a inadimplência em até 70%. Mais de 500 revendedores em todo o Brasil já utilizam a plataforma para escalar seus negócios com segurança e organização.
+      </p>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section>
+    <div class="container">
+      <div class="section-title">O que o Gestor Titan faz por você</div>
+      <div class="section-subtitle">Funcionalidades principais da plataforma</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📲</div>
+          <div class="feature-title">Cobrança Automática no WhatsApp</div>
+          <div class="feature-desc">Régua completa: lembrete antes do vencimento, aviso no dia e cobrança no atraso. Tudo automático, sem você precisar mandar uma mensagem.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <div class="feature-title">Gestão de Clientes</div>
+          <div class="feature-desc">Controle toda a base de clientes em um só lugar. Veja status de pagamento, plano ativo, vencimento e histórico de cada cliente.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <div class="feature-title">Dashboard de Lucro em Tempo Real</div>
+          <div class="feature-desc">Acompanhe faturamento, inadimplência e lucro líquido em tempo real. Saiba exatamente quanto entra no seu negócio todo mês.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <div class="feature-title">Renovação Automática</div>
+          <div class="feature-desc">Quando o cliente paga, o plano é renovado automaticamente no painel. Zero trabalho manual, zero esquecimento.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <div class="feature-title">Checkout Mercado Pago e PIX</div>
+          <div class="feature-desc">Receba pagamentos via PIX e Mercado Pago. Código PIX gerado automaticamente em cada cobrança.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-title">Inteligência Artificial (Premium)</div>
+          <div class="feature-desc">Análises avançadas com IA, previsões de churn e sugestões automáticas para maximizar a retenção de clientes.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRAÇÕES -->
+  <section>
+    <div class="container">
+      <div class="section-title">Integrações com Painéis de IPTV</div>
+      <div class="section-subtitle">Conecta diretamente com os principais painéis do mercado</div>
+      <div class="integracoes">
+        <div class="integracao-badge">Sigma IPTV</div>
+        <div class="integracao-badge">Warez Buster</div>
+        <div class="integracao-badge">Uniplay</div>
+        <div class="integracao-badge">Club IPTV</div>
+        <div class="integracao-badge">WhatsApp Business</div>
+        <div class="integracao-badge">Mercado Pago</div>
+        <div class="integracao-badge">PIX</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section>
+    <div class="container">
+      <div class="section-title">Planos e Preços</div>
+      <div class="section-subtitle">Escolha o plano ideal para o seu negócio</div>
+      <div class="planos-grid">
+
+        <div class="plano-card">
+          <div class="plano-nome">Starter</div>
+          <div class="plano-desc">Para quem está começando</div>
+          <div class="plano-preco">R$29,90<span>/mês</span></div>
+          <ul class="plano-features">
+            <li>Até 400 clientes</li>
+            <li>5 servidores</li>
+            <li>1 instância WhatsApp</li>
+            <li>Cobrança automática</li>
+            <li>Checkout Mercado Pago e PIX</li>
+            <li>Envio em massa (100/mês)</li>
+            <li>Filtros básicos</li>
+            <li>Sistema de indicação</li>
+          </ul>
+        </div>
+
+        <div class="plano-card destaque">
+          <div class="plano-badge">Mais popular</div>
+          <div class="plano-nome">Pro</div>
+          <div class="plano-desc">Ideal para crescer</div>
+          <div class="plano-preco">R$79,90<span>/mês</span></div>
+          <ul class="plano-features">
+            <li>Clientes ilimitados</li>
+            <li>Servidores ilimitados</li>
+            <li>Sincronização ilimitada</li>
+            <li>Renovação e testes automáticos</li>
+            <li>2 instâncias WhatsApp</li>
+            <li>Cobrança automática</li>
+            <li>Checkout Mercado Pago e PIX</li>
+          </ul>
+        </div>
+
+        <div class="plano-card">
+          <div class="plano-nome">Premium</div>
+          <div class="plano-desc">Tudo incluso</div>
+          <div class="plano-preco">R$129,90<span>/mês</span></div>
+          <ul class="plano-features">
+            <li>Tudo do Pro</li>
+            <li>WhatsApp ilimitado</li>
+            <li>Inteligência Artificial</li>
+            <li>Conexões ao vivo</li>
+            <li>Dashboard de consumo detalhado</li>
+            <li>Filtros por consumo</li>
+            <li>API esportiva (banners automáticos)</li>
+            <li>Suporte VIP</li>
+          </ul>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:28px">
+        <a href="https://gestortitan.com/register" class="btn-primary">Começar Teste Grátis — 5 dias sem cartão</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section>
+    <div class="container">
+      <div class="section-title">O que revendedores dizem</div>
+      <div class="section-subtitle">+500 revendedores confiam no Gestor Titan · Avaliação 4.8/5</div>
+      <div class="reviews-grid">
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Antes eu passava horas cobrando cliente por cliente no WhatsApp. Com o Gestor Titan tudo é automático. Reduzi minha inadimplência de 30% para menos de 8% no primeiro mês."</div>
+          <div class="review-author">Revendedor IPTV — São Paulo, SP</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"O sistema integra perfeitamente com o Sigma. Quando o cliente paga, renova automático. Economizo mais de 10 horas por semana que gastava organizando tudo em planilha."</div>
+          <div class="review-author">Revendedor Sigma IPTV — Rio de Janeiro, RJ</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Tinha 40 clientes inadimplentes que nem sabia que existiam. Quando o sistema mandou as cobranças, 27 pagaram na primeira semana. R$945 recuperados sem ligar para ninguém."</div>
+          <div class="review-author">Revendedor Warez — Curitiba, PR</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Dashboard incrível. Agora sei exatamente quanto vou faturar no mês. O suporte é rápido e o sistema nunca caiu. Vale muito mais do que o preço que cobram."</div>
+          <div class="review-author">Revendedor Uniplay — Belo Horizonte, MG</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REDES SOCIAIS -->
+  <section>
+    <div class="container">
+      <div class="section-title">Siga o Gestor Titan</div>
+      <div class="section-subtitle">Estamos presentes nas principais plataformas</div>
+      <div class="redes-grid">
+        <a href="https://gestortitan.com" class="rede-link" target="_blank">
+          <span class="rede-icon">🌐</span>
+          <div>
+            <div class="rede-name">Site Oficial</div>
+            <div class="rede-url">gestortitan.com</div>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/gestor_titan" class="rede-link" target="_blank">
+          <span class="rede-icon">📸</span>
+          <div>
+            <div class="rede-name">Instagram</div>
+            <div class="rede-url">instagram.com/gestor_titan</div>
+          </div>
+        </a>
+        <a href="https://www.youtube.com/@GestorTitan" class="rede-link" target="_blank">
+          <span class="rede-icon">▶️</span>
+          <div>
+            <div class="rede-name">YouTube</div>
+            <div class="rede-url">youtube.com/@GestorTitan</div>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61584865756855" class="rede-link" target="_blank">
+          <span class="rede-icon">📘</span>
+          <div>
+            <div class="rede-name">Facebook</div>
+            <div class="rede-url">facebook.com/GestorTitan</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/gestor-titan-b5b055402/" class="rede-link" target="_blank">
+          <span class="rede-icon">💼</span>
+          <div>
+            <div class="rede-name">LinkedIn</div>
+            <div class="rede-url">linkedin.com/in/gestor-titan</div>
+          </div>
+        </a>
+        <a href="https://x.com/GTitan24234" class="rede-link" target="_blank">
+          <span class="rede-icon">🐦</span>
+          <div>
+            <div class="rede-name">Twitter / X</div>
+            <div class="rede-url">x.com/GTitan24234</div>
+          </div>
+        </a>
+        <a href="https://medium.com/@gestortitan" class="rede-link" target="_blank">
+          <span class="rede-icon">📝</span>
+          <div>
+            <div class="rede-name">Medium</div>
+            <div class="rede-url">medium.com/@gestortitan</div>
+          </div>
+        </a>
+        <a href="https://gestortitan.blogspot.com/" class="rede-link" target="_blank">
+          <span class="rede-icon">✍️</span>
+          <div>
+            <div class="rede-name">Blogger</div>
+            <div class="rede-url">gestortitan.blogspot.com</div>
+          </div>
+        </a>
+        <a href="https://gestortitan-nfgeq.wordpress.com/" class="rede-link" target="_blank">
+          <span class="rede-icon">📰</span>
+          <div>
+            <div class="rede-name">WordPress</div>
+            <div class="rede-url">gestortitan.wordpress.com</div>
+          </div>
+        </a>
+        <a href="https://www.pinterest.com/gestortitan/" class="rede-link" target="_blank">
+          <span class="rede-icon">📌</span>
+          <div>
+            <div class="rede-name">Pinterest</div>
+            <div class="rede-url">pinterest.com/gestortitan</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section>
+    <div class="container">
+      <div class="section-title">Entre em Contato</div>
+      <div class="section-subtitle">Fale com a equipe do Gestor Titan</div>
+      <div class="contato-grid">
+        <a href="https://wa.me/5519983931032" class="contato-item" target="_blank" style="text-decoration:none">
+          <div class="contato-label">WhatsApp</div>
+          <div class="contato-valor">+55 19 98393-1032</div>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#cea9abbdbaa1bcbaa7baafa08ea9a3afa7a2e0ada1a3" class="contato-item" target="_blank" style="text-decoration:none">
+          <div class="contato-label">E-mail</div>
+          <div class="contato-valor"><span class="__cf_email__" data-cfemail="d4b3b1a7a0bba6a0bda0b5ba94b3b9b5bdb8fab7bbb9">[email&#160;protected]</span></div>
+        </a>
+        <a href="https://gestortitan.com" class="contato-item" target="_blank" style="text-decoration:none">
+          <div class="contato-label">Site Oficial</div>
+          <div class="contato-valor">gestortitan.com</div>
+        </a>
+        <a href="https://gestortitan.com/register" class="contato-item" target="_blank" style="text-decoration:none">
+          <div class="contato-label">Teste Grátis</div>
+          <div class="contato-valor">gestortitan.com/register</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">Gestor Titan</div>
+      <div class="footer-text">Sistema de gestão para revendedores de streaming e IP
